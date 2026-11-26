@@ -1,0 +1,38 @@
+{
+  "name": "boss-week",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint src",
+    "units": "node ./units.mjs",
+    "smoke": "vite build && node ./smoke.mjs dist && node ./smoke.mjs dist auth && node ./smoke.mjs dist fresh",
+    "visual": "node ./visual.mjs",
+    "icons": "node ./scripts/make-icons.mjs",
+    "bundle:functions": "node ./scripts/bundle-functions.mjs && node ./scripts/build-apply.mjs",
+    "check": "npm run lint && npm run units && npm run smoke && npm run bundle:functions"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.109.0",
+    "framer-motion": "^14.14.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@vitejs/plugin-react": "^6.3.0",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.15.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.14.0",
+    "jsdom": "^29.1.1",
+    "puppeteer-core": "^24.43.1",
+    "tailwindcss": "^4.3.5",
+    "vite": "^8.4.0",
+    "web-push": "^4.0.0"
+  }
+}
